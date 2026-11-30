@@ -3,7 +3,7 @@
   "info": {
     "title": "Telegram Bot API",
     "description": "Auto-generated OpenAPI schema by TGScraper.",
-    "version": "10.4.0"
+    "version": "10.5.0"
   },
   "servers": [
     {
@@ -301,6 +301,87 @@
         },
         "type": "object"
       },
+      "BotFullInfo": {
+        "description": "This object contains full information about the bot itself.",
+        "required": [
+          "id",
+          "is_bot",
+          "first_name",
+          "can_join_groups",
+          "can_read_all_group_messages",
+          "supports_guest_queries",
+          "supports_inline_queries",
+          "needs_inline_query_location",
+          "can_connect_to_business",
+          "has_main_web_app",
+          "has_topics_enabled",
+          "allows_users_to_create_topics",
+          "has_topic_sidebar",
+          "can_manage_bots",
+          "supports_join_request_queries"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "is_bot": {
+            "type": "boolean",
+            "default": true
+          },
+          "first_name": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          },
+          "active_usernames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "can_join_groups": {
+            "type": "boolean"
+          },
+          "can_read_all_group_messages": {
+            "type": "boolean"
+          },
+          "supports_guest_queries": {
+            "type": "boolean"
+          },
+          "supports_inline_queries": {
+            "type": "boolean"
+          },
+          "inline_query_placeholder": {
+            "type": "string"
+          },
+          "needs_inline_query_location": {
+            "type": "boolean"
+          },
+          "can_connect_to_business": {
+            "type": "boolean"
+          },
+          "has_main_web_app": {
+            "type": "boolean"
+          },
+          "has_topics_enabled": {
+            "type": "boolean"
+          },
+          "allows_users_to_create_topics": {
+            "type": "boolean"
+          },
+          "has_topic_sidebar": {
+            "type": "boolean"
+          },
+          "can_manage_bots": {
+            "type": "boolean"
+          },
+          "supports_join_request_queries": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
       "User": {
         "description": "This object represents a Telegram user or bot.",
         "required": [
@@ -334,36 +415,6 @@
           "added_to_attachment_menu": {
             "type": "boolean",
             "default": true
-          },
-          "can_join_groups": {
-            "type": "boolean"
-          },
-          "can_read_all_group_messages": {
-            "type": "boolean"
-          },
-          "supports_guest_queries": {
-            "type": "boolean"
-          },
-          "supports_inline_queries": {
-            "type": "boolean"
-          },
-          "can_connect_to_business": {
-            "type": "boolean"
-          },
-          "has_main_web_app": {
-            "type": "boolean"
-          },
-          "has_topics_enabled": {
-            "type": "boolean"
-          },
-          "allows_users_to_create_topics": {
-            "type": "boolean"
-          },
-          "can_manage_bots": {
-            "type": "boolean"
-          },
-          "supports_join_request_queries": {
-            "type": "boolean"
           }
         },
         "type": "object"
@@ -1266,7 +1317,7 @@
         "type": "object"
       },
       "EphemeralMessageParameters": {
-        "description": "",
+        "description": "Describes the parameters of an ephemeral message to be sent.",
         "properties": {
           "receiver_user_id": {
             "type": "integer"
@@ -2865,11 +2916,11 @@
         "type": "object"
       },
       "GeneralForumTopicHidden": {
-        "description": "This object represents a service message about General forum topic hidden in the chat. Currently holds no information.",
+        "description": "This object represents a service message about the General forum topic hidden in the chat. Currently holds no information.",
         "type": "object"
       },
       "GeneralForumTopicUnhidden": {
-        "description": "This object represents a service message about General forum topic unhidden in the chat. Currently holds no information.",
+        "description": "This object represents a service message about the General forum topic unhidden in the chat. Currently holds no information.",
         "type": "object"
       },
       "SharedUser": {
@@ -2947,7 +2998,7 @@
         "type": "object"
       },
       "WriteAccessAllowed": {
-        "description": "This object represents a service message about a user allowing a bot to write messages after adding it to the attachment menu, launching a Web App from a link, or accepting an explicit request from a Web App sent by the method requestWriteAccess.",
+        "description": "This object represents a service message about a user allowing a bot to write messages after adding it to the attachment menu, launching a Web App from a link, or accepting an explicit request from a Web App sent by the method requestWriteAccess, or about a user being invited to the private chat with the bot by the owner of the bot.",
         "properties": {
           "from_request": {
             "type": "boolean"
@@ -2957,6 +3008,9 @@
           },
           "from_attachment_menu": {
             "type": "boolean"
+          },
+          "inviter": {
+            "$ref": "#/components/schemas/User"
           }
         },
         "type": "object"
@@ -3353,7 +3407,7 @@
         "type": "object"
       },
       "UserProfilePhotos": {
-        "description": "This object represent a user's profile pictures.",
+        "description": "This object represents a user's profile pictures.",
         "required": [
           "total_count",
           "photos"
@@ -3534,7 +3588,7 @@
         "type": "object"
       },
       "KeyboardButtonRequestChat": {
-        "description": "This object defines the criteria used to request a suitable chat. Information about the selected chat will be shared with the bot when the corresponding button is pressed. The bot will be granted requested rights in the chat if appropriate. More about requesting chats ».",
+        "description": "This object defines the criteria used to request a suitable chat. Information about the selected chat will be shared with the bot when the corresponding button is pressed. The bot will be granted the requested rights in the chat if appropriate. More about requesting chats ».",
         "required": [
           "request_id",
           "chat_is_channel"
@@ -3595,7 +3649,7 @@
         "type": "object"
       },
       "KeyboardButtonPollType": {
-        "description": "This object represents type of a poll, which is allowed to be created and sent when the corresponding button is pressed.",
+        "description": "This object represents the type of a poll, which is allowed to be created and sent when the corresponding button is pressed.",
         "properties": {
           "type": {
             "type": "string"
@@ -3750,7 +3804,7 @@
         "type": "object"
       },
       "CallbackQuery": {
-        "description": "This object represents an incoming callback query from a callback button in an inline keyboard. If the button that originated the query was attached to a message sent by the bot, the field message will be present. If the button was attached to a message sent via the bot (in inline mode), the field inline_message_id will be present. Exactly one of the fields data or game_short_name will be present.",
+        "description": "This object represents an incoming callback query from a callback button in an inline keyboard or in a rich message. If the button that originated the query belongs to a message sent by the bot, the field message will be present, unless the field inline_message_id is used instead as specified by the parameter callback_query_mode of the method setMySettings. If the button belongs to a message sent via the bot (in inline mode), the field inline_message_id will be present. Exactly one of the fields data or game_short_name will be present.",
         "required": [
           "id",
           "from",
@@ -3944,7 +3998,7 @@
         "type": "object"
       },
       "ForceReply": {
-        "description": "Upon receiving a message with this object, Telegram clients will display a reply interface to the user (act as if the user has selected the bot's message and tapped 'Reply'). This can be extremely useful if you want to create user-friendly step-by-step interfaces without having to sacrifice privacy mode. Not supported in channels and for messages sent on behalf of a user account.",
+        "description": "Upon receiving a message with this object, Telegram clients will display a reply interface to the user (act as if the user has selected the bot's message and tapped 'Reply'). This can be extremely useful if you want to create user-friendly step-by-step interfaces without having to sacrifice privacy mode. Not supported in channels and for messages sent on behalf of a business account.",
         "required": [
           "force_reply"
         ],
@@ -4615,7 +4669,7 @@
         "type": "object"
       },
       "UserRating": {
-        "description": "This object describes the rating of a user based on their Telegram Star spendings.",
+        "description": "This object describes the rating of a user based on their Telegram Star spending.",
         "required": [
           "level",
           "rating",
@@ -5305,7 +5359,7 @@
         "type": "object"
       },
       "Gifts": {
-        "description": "This object represent a list of gifts.",
+        "description": "This object represents a list of gifts.",
         "required": [
           "gifts"
         ],
@@ -8175,17 +8229,20 @@
         "type": "object"
       },
       "RichBlockExpandableBlockQuotation": {
-        "description": "A block quotation, corresponding to the HTML tag <blockquote> with custom attribute \"expandable\".",
+        "description": "A block quotation, corresponding to the HTML tag <blockquote> with the custom attribute \"expandable\".",
         "required": [
           "type",
-          "text"
+          "blocks"
         ],
         "properties": {
           "type": {
             "type": "string"
           },
-          "text": {
-            "$ref": "#/components/schemas/RichText"
+          "blocks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RichBlock"
+            }
           },
           "credit": {
             "$ref": "#/components/schemas/RichText"
@@ -8503,7 +8560,7 @@
         "type": "object"
       },
       "RichBlockThinking": {
-        "description": "A block with a “Thinking…” placeholder, corresponding to the custom HTML tag <tg-thinking>. The block may be used only in sendRichMessageDraft, therefore it can't be received in messages. See https://t.me/addemoji/AIActions for examples of custom emoji that are recommended for usage in the block.",
+        "description": "A block with a “Thinking…” placeholder, corresponding to the custom HTML tag <tg-thinking>. The block may be used only in sendRichMessageDraft; therefore, it can't be received in messages. See https://t.me/addemoji/AIActions for examples of custom emoji that are recommended for usage in the block.",
         "required": [
           "type",
           "text"
@@ -8781,17 +8838,20 @@
         "type": "object"
       },
       "InputRichBlockExpandableBlockQuotation": {
-        "description": "A block quotation, corresponding to the HTML tag <blockquote> with custom attribute \"expandable\".",
+        "description": "A block quotation, corresponding to the HTML tag <blockquote> with the custom attribute \"expandable\".",
         "required": [
           "type",
-          "text"
+          "blocks"
         ],
         "properties": {
           "type": {
             "type": "string"
           },
-          "text": {
-            "$ref": "#/components/schemas/RichText"
+          "blocks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InputRichBlock"
+            }
           },
           "credit": {
             "$ref": "#/components/schemas/RichText"
@@ -9091,7 +9151,7 @@
         "type": "object"
       },
       "InputRichBlockThinking": {
-        "description": "A block with a “Thinking…” placeholder, corresponding to the custom HTML tag <tg-thinking>. The block may be used only in sendRichMessageDraft, therefore it can't be received in messages. See https://t.me/addemoji/AIActions for examples of custom emoji that are recommended for usage in the block.",
+        "description": "A block with a “Thinking…” placeholder, corresponding to the custom HTML tag <tg-thinking>. The block may be used only in sendRichMessageDraft; therefore, it can't be received in messages. See https://t.me/addemoji/AIActions for examples of custom emoji that are recommended for usage in the block.",
         "required": [
           "type",
           "text"
@@ -9263,7 +9323,7 @@
         "type": "object"
       },
       "InlineQueryResultPhoto": {
-        "description": "Represents a link to a photo. By default, this photo will be sent by the user with optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the photo.",
+        "description": "Represents a link to a photo. By default, this photo will be sent by the user with an optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the photo.",
         "required": [
           "type",
           "id",
@@ -9321,7 +9381,7 @@
         "type": "object"
       },
       "InlineQueryResultGif": {
-        "description": "Represents a link to an animated GIF file. By default, this animated GIF file will be sent by the user with optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the animation.",
+        "description": "Represents a link to an animated GIF file. By default, this animated GIF file will be sent by the user with an optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the animation.",
         "required": [
           "type",
           "id",
@@ -9383,7 +9443,7 @@
         "type": "object"
       },
       "InlineQueryResultMpeg4Gif": {
-        "description": "Represents a link to a video animation (H.264/MPEG-4 AVC video without sound). By default, this animated MPEG-4 file will be sent by the user with optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the animation.",
+        "description": "Represents a link to a video animation (H.264/MPEG-4 AVC video without sound). By default, this animated MPEG-4 file will be sent by the user with an optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the animation.",
         "required": [
           "type",
           "id",
@@ -9560,7 +9620,7 @@
         "type": "object"
       },
       "InlineQueryResultVoice": {
-        "description": "Represents a link to a voice recording in an .OGG container encoded with OPUS. By default, this voice recording will be sent by the user. Alternatively, you can use input_message_content to send a message with the specified content instead of the the voice message.",
+        "description": "Represents a link to a voice recording in an .OGG container encoded with OPUS. By default, this voice recording will be sent by the user. Alternatively, you can use input_message_content to send a message with the specified content instead of the voice message.",
         "required": [
           "type",
           "id",
@@ -9899,7 +9959,7 @@
         "type": "object"
       },
       "InlineQueryResultCachedGif": {
-        "description": "Represents a link to an animated GIF file stored on the Telegram servers. By default, this animated GIF file will be sent by the user with an optional caption. Alternatively, you can use input_message_content to send a message with specified content instead of the animation.",
+        "description": "Represents a link to an animated GIF file stored on the Telegram servers. By default, this animated GIF file will be sent by the user with an optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the animation.",
         "required": [
           "type",
           "id",
@@ -11272,7 +11332,7 @@
         "type": "object"
       },
       "PassportElementErrorReverseSide": {
-        "description": "Represents an issue with the reverse side of a document. The error is considered resolved when the file with reverse side of the document changes.",
+        "description": "Represents an issue with the reverse side of a document. The error is considered resolved when the file with the reverse side of the document changes.",
         "required": [
           "source",
           "type",
@@ -11400,7 +11460,7 @@
         "type": "object"
       },
       "PassportElementErrorTranslationFiles": {
-        "description": "Represents an issue with the translated version of a document. The error is considered resolved when a file with the document translation change.",
+        "description": "Represents an issue with the translated version of a document. The error is considered resolved when a file with the document translation changes.",
         "required": [
           "source",
           "type",
@@ -11453,7 +11513,7 @@
         "type": "object"
       },
       "Game": {
-        "description": "This object represents a game. Use BotFather to create and edit games, their short names will act as unique identifiers.",
+        "description": "This object represents a game. Use BotFather to create and edit games; their short names will act as unique identifiers.",
         "required": [
           "title",
           "description",
@@ -11644,7 +11704,7 @@
       }
     },
     "/setWebhook": {
-      "description": "Use this method to specify a URL and receive incoming updates via an outgoing webhook. Whenever there is an update for the bot, we will send an HTTPS POST request to the specified URL, containing a JSON-serialized Update. In case of an unsuccessful request (a request with response HTTP status code different from 2XY), we will repeat the request and give up after a reasonable amount of attempts. Returns True on success.\nIf you'd like to make sure that the webhook was set by you, you can specify secret data in the parameter secret_token. If specified, the request will contain a header “X-Telegram-Bot-Api-Secret-Token” with the secret token as content.",
+      "description": "Use this method to specify a URL and receive incoming updates via an outgoing webhook. Whenever there is an update for the bot, we will send an HTTPS POST request to the specified URL, containing a JSON-serialized Update. In case of an unsuccessful request (a request with response HTTP status code different from 2XY), we will repeat the request and give up after a reasonable number of attempts. Returns True on success.\nIf you'd like to make sure that the webhook was set by you, you can specify secret data in the parameter secret_token. If specified, the request will contain a header “X-Telegram-Bot-Api-Secret-Token” with the secret token as content.",
       "post": {
         "requestBody": {
           "required": true,
@@ -11894,7 +11954,7 @@
       }
     },
     "/getWebhookInfo": {
-      "description": "Use this method to get current webhook status. Requires no parameters. On success, returns a WebhookInfo object. If the bot is using getUpdates, will return an object with the url field empty.",
+      "description": "Use this method to get the current webhook status. Requires no parameters. On success, returns a WebhookInfo object. If the bot is using getUpdates, it will return an object with the url field empty.",
       "post": {
         "requestBody": {
           "content": {
@@ -11966,7 +12026,7 @@
       }
     },
     "/getMe": {
-      "description": "A simple method for testing your bot's authentication token. Requires no parameters. Returns basic information about the bot in form of a User object.",
+      "description": "A simple method for testing your bot's authentication token. Requires no parameters. Returns information about the bot in the form of a BotFullInfo object.",
       "post": {
         "requestBody": {
           "content": {
@@ -12001,7 +12061,7 @@
                       "type": "object",
                       "properties": {
                         "result": {
-                          "$ref": "#/components/schemas/User"
+                          "$ref": "#/components/schemas/BotFullInfo"
                         }
                       }
                     }
@@ -12038,7 +12098,7 @@
       }
     },
     "/logOut": {
-      "description": "Use this method to log out from the cloud Bot API server before launching the bot locally. You must log out the bot before running it locally, otherwise there is no guarantee that the bot will receive updates. After a successful call, you can immediately log in on a local server, but will not be able to log in back to the cloud Bot API server for 10 minutes. Returns True on success. Requires no parameters.",
+      "description": "Use this method to log out from the cloud Bot API server before launching the bot locally. You must log out the bot before running it locally; otherwise, there is no guarantee that the bot will receive updates. After a successful call, you can immediately log in on a local server, but will not be able to log back in to the cloud Bot API server for 10 minutes. Returns True on success. Requires no parameters.",
       "post": {
         "requestBody": {
           "content": {
@@ -14190,7 +14250,7 @@
       }
     },
     "/sendAudio": {
-      "description": "Use this method to send audio files, if you want Telegram clients to display them in the music player. Your audio must be in the .MP3 or .M4A format. On success, the sent Message is returned. Bots can currently send audio files of up to 50 MB in size, this limit may be changed in the future.\nFor sending voice messages, use the sendVoice method instead.",
+      "description": "Use this method to send audio files, if you want Telegram clients to display them in the music player. Your audio must be in the .MP3 or .M4A format. On success, the sent Message is returned. Bots can currently send audio files of up to 50 MB in size; this limit may be changed in the future.\nFor sending voice messages, use the sendVoice method instead.",
       "post": {
         "requestBody": {
           "required": true,
@@ -14569,7 +14629,7 @@
       }
     },
     "/sendDocument": {
-      "description": "Use this method to send general files. On success, the sent Message is returned. Bots can currently send files of any type of up to 50 MB in size, this limit may be changed in the future.",
+      "description": "Use this method to send general files. On success, the sent Message is returned. Bots can currently send files of any type of up to 50 MB in size; this limit may be changed in the future.",
       "post": {
         "requestBody": {
           "required": true,
@@ -14930,7 +14990,7 @@
       }
     },
     "/sendVideo": {
-      "description": "Use this method to send video files, Telegram clients support MPEG4 videos (other formats may be sent as Document). On success, the sent Message is returned. Bots can currently send video files of up to 50 MB in size, this limit may be changed in the future.",
+      "description": "Use this method to send video files; Telegram clients support MPEG4 videos (other formats may be sent as Document). On success, the sent Message is returned. Bots can currently send video files of up to 50 MB in size; this limit may be changed in the future.",
       "post": {
         "requestBody": {
           "required": true,
@@ -15375,7 +15435,7 @@
       }
     },
     "/sendAnimation": {
-      "description": "Use this method to send animation files (GIF or H.264/MPEG-4 AVC video without sound). On success, the sent Message is returned. Bots can currently send animation files of up to 50 MB in size, this limit may be changed in the future.",
+      "description": "Use this method to send animation files (GIF or H.264/MPEG-4 AVC video without sound). On success, the sent Message is returned. Bots can currently send animation files of up to 50 MB in size; this limit may be changed in the future.",
       "post": {
         "requestBody": {
           "required": true,
@@ -15772,7 +15832,7 @@
       }
     },
     "/sendVoice": {
-      "description": "Use this method to send audio files, if you want Telegram clients to display the file as a playable voice message. For this to work, your audio must be in an .OGG file encoded with OPUS, or in .MP3 format, or in .M4A format (other formats may be sent as Audio or Document). On success, the sent Message is returned. Bots can currently send voice messages of up to 50 MB in size, this limit may be changed in the future.",
+      "description": "Use this method to send audio files, if you want Telegram clients to display the file as a playable voice message. For this to work, your audio must be in an .OGG file encoded with OPUS, or in .MP3 format, or in .M4A format (other formats may be sent as Audio or Document). On success, the sent Message is returned. Bots can currently send voice messages of up to 50 MB in size; this limit may be changed in the future.",
       "post": {
         "requestBody": {
           "required": true,
@@ -16103,7 +16163,7 @@
       }
     },
     "/sendVideoNote": {
-      "description": "Use this method to send a rounded square MPEG4 video of up to 1 minute long. On success, the sent Message is returned.",
+      "description": "Use this method to send a rounded square MPEG4 video up to 1 minute long. On success, the sent Message is returned.",
       "post": {
         "requestBody": {
           "required": true,
@@ -16768,7 +16828,7 @@
       }
     },
     "/sendSharedWidget": {
-      "description": "Use this method to send again a shared widget created by the bot. Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automatically have protected content and therefore can't be forwarded. On success, the sent Message is returned.",
+      "description": "Use this method to resend a shared widget created by the bot. Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automatically have protected content and therefore can't be forwarded. On success, the sent Message is returned.",
       "post": {
         "requestBody": {
           "required": true,
@@ -17379,7 +17439,7 @@
       }
     },
     "/sendMediaGroup": {
-      "description": "Use this method to send a group of photos, live photos, videos, documents or audios as an album. Documents and audio files can be only grouped in an album with messages of the same type. On success, an Array of Message objects that were sent is returned.",
+      "description": "Use this method to send a group of photos, live photos, videos, documents or audios as an album. Documents and audio files can only be grouped in an album with messages of the same type. On success, an Array of Message objects that were sent is returned.",
       "post": {
         "requestBody": {
           "required": true,
@@ -17641,7 +17701,7 @@
       }
     },
     "/sendLocation": {
-      "description": "Use this method to send point on the map. On success, the sent Message is returned.",
+      "description": "Use this method to send a point on the map. On success, the sent Message is returned.",
       "post": {
         "requestBody": {
           "required": true,
@@ -21760,7 +21820,7 @@
       }
     },
     "/setChatPermissions": {
-      "description": "Use this method to set default chat permissions for all members. The bot must be an administrator in the group or a supergroup for this to work and must have the can_restrict_members administrator rights. Returns True on success.",
+      "description": "Use this method to set default chat permissions for all members. The bot must be an administrator in the group or a supergroup for this to work and must have the can_restrict_members administrator right. Returns True on success.",
       "post": {
         "requestBody": {
           "required": true,
@@ -22017,7 +22077,7 @@
       }
     },
     "/createChatInviteLink": {
-      "description": "Use this method to create an additional invite link for a chat. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. The link can be revoked using the method revokeChatInviteLink. Returns the new invite link as ChatInviteLink object.",
+      "description": "Use this method to create an additional invite link for a chat. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. The link can be revoked using the method revokeChatInviteLink. Returns the new invite link as a ChatInviteLink object.",
       "post": {
         "requestBody": {
           "required": true,
@@ -22337,7 +22397,7 @@
       }
     },
     "/createChatSubscriptionInviteLink": {
-      "description": "Use this method to create a subscription invite link for a channel chat. The bot must have the can_invite_users administrator rights. The link can be edited using the method editChatSubscriptionInviteLink or revoked using the method revokeChatInviteLink. Returns the new invite link as a ChatInviteLink object.",
+      "description": "Use this method to create a subscription invite link for a channel chat. The bot must have the can_invite_users administrator right. The link can be edited using the method editChatSubscriptionInviteLink or revoked using the method revokeChatInviteLink. Returns the new invite link as a ChatInviteLink object.",
       "post": {
         "requestBody": {
           "required": true,
@@ -22488,7 +22548,7 @@
       }
     },
     "/editChatSubscriptionInviteLink": {
-      "description": "Use this method to edit a subscription invite link created by the bot. The bot must have the can_invite_users administrator rights. Returns the edited invite link as a ChatInviteLink object.",
+      "description": "Use this method to edit a subscription invite link created by the bot. The bot must have the can_invite_users administrator right. Returns the edited invite link as a ChatInviteLink object.",
       "post": {
         "requestBody": {
           "required": true,
@@ -22627,7 +22687,7 @@
       }
     },
     "/revokeChatInviteLink": {
-      "description": "Use this method to revoke an invite link created by the bot. If the primary link is revoked, a new link is automatically generated. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns the revoked invite link as ChatInviteLink object.",
+      "description": "Use this method to revoke an invite link created by the bot. If the primary link is revoked, a new link is automatically generated. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns the revoked invite link as a ChatInviteLink object.",
       "post": {
         "requestBody": {
           "required": true,
@@ -25411,7 +25471,7 @@
       }
     },
     "/editForumTopic": {
-      "description": "Use this method to edit name and icon of a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator rights, unless it is the creator of the topic. Returns True on success.",
+      "description": "Use this method to edit the name and icon of a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right, unless it is the creator of the topic. Returns True on success.",
       "post": {
         "requestBody": {
           "required": true,
@@ -25559,7 +25619,7 @@
       }
     },
     "/closeForumTopic": {
-      "description": "Use this method to close an open topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator rights, unless it is the creator of the topic. Returns True on success.",
+      "description": "Use this method to close an open topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right, unless it is the creator of the topic. Returns True on success.",
       "post": {
         "requestBody": {
           "required": true,
@@ -25689,7 +25749,7 @@
       }
     },
     "/reopenForumTopic": {
-      "description": "Use this method to reopen a closed topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator rights, unless it is the creator of the topic. Returns True on success.",
+      "description": "Use this method to reopen a closed topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right, unless it is the creator of the topic. Returns True on success.",
       "post": {
         "requestBody": {
           "required": true,
@@ -25819,7 +25879,7 @@
       }
     },
     "/deleteForumTopic": {
-      "description": "Use this method to delete a forum topic along with all its messages in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can_delete_messages administrator rights. Returns True on success.",
+      "description": "Use this method to delete a forum topic along with all its messages in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can_delete_messages administrator right. Returns True on success.",
       "post": {
         "requestBody": {
           "required": true,
@@ -26079,7 +26139,7 @@
       }
     },
     "/editGeneralForumTopic": {
-      "description": "Use this method to edit the name of the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator rights. Returns True on success.",
+      "description": "Use this method to edit the name of the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. Returns True on success.",
       "post": {
         "requestBody": {
           "required": true,
@@ -26209,7 +26269,7 @@
       }
     },
     "/closeGeneralForumTopic": {
-      "description": "Use this method to close an open 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator rights. Returns True on success.",
+      "description": "Use this method to close an open 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. Returns True on success.",
       "post": {
         "requestBody": {
           "required": true,
@@ -26327,7 +26387,7 @@
       }
     },
     "/reopenGeneralForumTopic": {
-      "description": "Use this method to reopen a closed 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator rights. The topic will be automatically unhidden if it was hidden. Returns True on success.",
+      "description": "Use this method to reopen a closed 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. The topic will be automatically unhidden if it was hidden. Returns True on success.",
       "post": {
         "requestBody": {
           "required": true,
@@ -26445,7 +26505,7 @@
       }
     },
     "/hideGeneralForumTopic": {
-      "description": "Use this method to hide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator rights. The topic will be automatically closed if it was open. Returns True on success.",
+      "description": "Use this method to hide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. The topic will be automatically closed if it was open. Returns True on success.",
       "post": {
         "requestBody": {
           "required": true,
@@ -26563,7 +26623,7 @@
       }
     },
     "/unhideGeneralForumTopic": {
-      "description": "Use this method to unhide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator rights. Returns True on success.",
+      "description": "Use this method to unhide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. Returns True on success.",
       "post": {
         "requestBody": {
           "required": true,
@@ -26799,7 +26859,7 @@
       }
     },
     "/answerCallbackQuery": {
-      "description": "Use this method to send answers to callback queries sent from inline keyboards. The answer will be displayed to the user as a notification at the top of the chat screen or as an alert. On success, True is returned.",
+      "description": "Use this method to send answers to callback queries sent from inline keyboards or rich messages. The answer will be displayed to the user as a notification at the top of the chat screen or as an alert. On success, True is returned.",
       "post": {
         "requestBody": {
           "required": true,
@@ -27735,6 +27795,219 @@
                     "items": {
                       "type": "integer"
                     }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Request was successful, the result is returned.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Success"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "result": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ServerError"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/setMySettings": {
+      "description": "Use this method to change the settings of the bot. Settings that aren't specified remain unchanged. Returns True on success.",
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "supports_inline_queries": {
+                    "type": "boolean"
+                  },
+                  "inline_query_placeholder": {
+                    "type": "string"
+                  },
+                  "needs_inline_query_location": {
+                    "type": "boolean"
+                  },
+                  "inline_feedback_share_denominator": {
+                    "type": "integer"
+                  },
+                  "can_join_groups": {
+                    "type": "boolean"
+                  },
+                  "can_read_all_group_messages": {
+                    "type": "boolean"
+                  },
+                  "can_connect_to_business": {
+                    "type": "boolean"
+                  },
+                  "can_manage_bots": {
+                    "type": "boolean"
+                  },
+                  "supports_guest_queries": {
+                    "type": "boolean"
+                  },
+                  "supports_join_request_queries": {
+                    "type": "boolean"
+                  },
+                  "has_topics_enabled": {
+                    "type": "boolean"
+                  },
+                  "allows_users_to_create_topics": {
+                    "type": "boolean"
+                  },
+                  "has_topic_sidebar": {
+                    "type": "boolean"
+                  },
+                  "can_communicate_with_bots": {
+                    "type": "boolean"
+                  },
+                  "callback_query_mode": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "supports_inline_queries": {
+                    "type": "boolean"
+                  },
+                  "inline_query_placeholder": {
+                    "type": "string"
+                  },
+                  "needs_inline_query_location": {
+                    "type": "boolean"
+                  },
+                  "inline_feedback_share_denominator": {
+                    "type": "integer"
+                  },
+                  "can_join_groups": {
+                    "type": "boolean"
+                  },
+                  "can_read_all_group_messages": {
+                    "type": "boolean"
+                  },
+                  "can_connect_to_business": {
+                    "type": "boolean"
+                  },
+                  "can_manage_bots": {
+                    "type": "boolean"
+                  },
+                  "supports_guest_queries": {
+                    "type": "boolean"
+                  },
+                  "supports_join_request_queries": {
+                    "type": "boolean"
+                  },
+                  "has_topics_enabled": {
+                    "type": "boolean"
+                  },
+                  "allows_users_to_create_topics": {
+                    "type": "boolean"
+                  },
+                  "has_topic_sidebar": {
+                    "type": "boolean"
+                  },
+                  "can_communicate_with_bots": {
+                    "type": "boolean"
+                  },
+                  "callback_query_mode": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "supports_inline_queries": {
+                    "type": "boolean"
+                  },
+                  "inline_query_placeholder": {
+                    "type": "string"
+                  },
+                  "needs_inline_query_location": {
+                    "type": "boolean"
+                  },
+                  "inline_feedback_share_denominator": {
+                    "type": "integer"
+                  },
+                  "can_join_groups": {
+                    "type": "boolean"
+                  },
+                  "can_read_all_group_messages": {
+                    "type": "boolean"
+                  },
+                  "can_connect_to_business": {
+                    "type": "boolean"
+                  },
+                  "can_manage_bots": {
+                    "type": "boolean"
+                  },
+                  "supports_guest_queries": {
+                    "type": "boolean"
+                  },
+                  "supports_join_request_queries": {
+                    "type": "boolean"
+                  },
+                  "has_topics_enabled": {
+                    "type": "boolean"
+                  },
+                  "allows_users_to_create_topics": {
+                    "type": "boolean"
+                  },
+                  "has_topic_sidebar": {
+                    "type": "boolean"
+                  },
+                  "can_communicate_with_bots": {
+                    "type": "boolean"
+                  },
+                  "callback_query_mode": {
+                    "type": "string"
                   }
                 }
               }
@@ -30119,7 +30392,7 @@
       }
     },
     "/readBusinessMessage": {
-      "description": "Marks incoming message as read on behalf of a business account. Requires the can_read_messages business bot right. Returns True on success.",
+      "description": "Marks an incoming message as read on behalf of a business account. Requires the can_read_messages business bot right. Returns True on success.",
       "post": {
         "requestBody": {
           "required": true,
@@ -30240,7 +30513,7 @@
       }
     },
     "/deleteBusinessMessages": {
-      "description": "Delete messages on behalf of a business account. Requires the can_delete_sent_messages business bot right to delete messages sent by the bot itself, or the can_delete_all_messages business bot right to delete any message. Returns True on success.",
+      "description": "Deletes messages on behalf of a business account. Requires the can_delete_sent_messages business bot right to delete messages sent by the bot itself, or the can_delete_all_messages business bot right to delete any message. Returns True on success.",
       "post": {
         "requestBody": {
           "required": true,
@@ -30358,7 +30631,7 @@
       }
     },
     "/setBusinessAccountName": {
-      "description": "Changes the first and last name of a managed business account. Requires the can_change_name business bot right. Returns True on success.",
+      "description": "Changes the first and last name of a managed business account. Requires the can_edit_name business bot right. Returns True on success.",
       "post": {
         "requestBody": {
           "required": true,
@@ -30476,7 +30749,7 @@
       }
     },
     "/setBusinessAccountUsername": {
-      "description": "Changes the username of a managed business account. Requires the can_change_username business bot right. Returns True on success.",
+      "description": "Changes the username of a managed business account. Requires the can_edit_username business bot right. Returns True on success.",
       "post": {
         "requestBody": {
           "required": true,
@@ -30582,7 +30855,7 @@
       }
     },
     "/setBusinessAccountBio": {
-      "description": "Changes the bio of a managed business account. Requires the can_change_bio business bot right. Returns True on success.",
+      "description": "Changes the bio of a managed business account. Requires the can_edit_bio business bot right. Returns True on success.",
       "post": {
         "requestBody": {
           "required": true,
@@ -32145,7 +32418,7 @@
       }
     },
     "/transferGift": {
-      "description": "Transfers an owned unique gift to another user. Requires the can_transfer_and_upgrade_gifts business bot right. Requires can_transfer_stars business bot right if the transfer is paid. Returns True on success.",
+      "description": "Transfers an owned unique gift to another user. Requires the can_transfer_and_upgrade_gifts business bot right. Requires the can_transfer_stars business bot right if the transfer is paid. Returns True on success.",
       "post": {
         "requestBody": {
           "required": true,
@@ -33375,7 +33648,7 @@
       }
     },
     "/editMessageText": {
-      "description": "Use this method to edit text, rich and game messages. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.",
+      "description": "Use this method to edit text, rich and game messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.",
       "post": {
         "requestBody": {
           "content": {
@@ -33580,7 +33853,7 @@
       }
     },
     "/editMessageCaption": {
-      "description": "Use this method to edit captions of messages. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.",
+      "description": "Use this method to edit captions of messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.",
       "post": {
         "requestBody": {
           "content": {
@@ -33776,7 +34049,7 @@
       }
     },
     "/editMessageMedia": {
-      "description": "Use this method to edit animation, audio, document, live photo, photo, or video messages, or to replace a text or a rich message with a media. If a message is part of a message album, then it can be edited only to an audio for audio albums, only to a document for document albums and to a photo, a live photo, or a video otherwise. When an inline message is edited, a new file can't be uploaded; use a previously uploaded file via its file_id or specify a URL. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.",
+      "description": "Use this method to edit animation, audio, document, live photo, photo, or video messages, or to replace a text or a rich message with media. If a message is part of a message album, then it can be edited only to an audio for audio albums, only to a document for document albums and to a photo, a live photo, or a video otherwise. When an inline message is edited, a new file can't be uploaded; use a previously uploaded file via its file_id or specify a URL. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.",
       "post": {
         "requestBody": {
           "required": true,
@@ -33946,7 +34219,7 @@
       }
     },
     "/editMessageLiveLocation": {
-      "description": "Use this method to edit live location messages. A location can be edited until its live_period expires or editing is explicitly disabled by a call to stopMessageLiveLocation. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned.",
+      "description": "Use this method to edit live location messages. A location can be edited until its live_period expires or editing is explicitly disabled by a call to stopMessageLiveLocation. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned.",
       "post": {
         "requestBody": {
           "required": true,
@@ -34164,7 +34437,7 @@
       }
     },
     "/stopMessageLiveLocation": {
-      "description": "Use this method to stop updating a live location message before live_period expires. On success, if the message is not an inline message, the edited Message is returned, otherwise True is returned.",
+      "description": "Use this method to stop updating a live location message before live_period expires. On success, if the message is not an inline message, the edited Message is returned; otherwise, True is returned.",
       "post": {
         "requestBody": {
           "content": {
@@ -34740,7 +35013,7 @@
       }
     },
     "/editMessageReplyMarkup": {
-      "description": "Use this method to edit only the reply markup of messages. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.",
+      "description": "Use this method to edit only the reply markup of messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.",
       "post": {
         "requestBody": {
           "content": {
@@ -35990,7 +36263,7 @@
       }
     },
     "/deleteMessage": {
-      "description": "Use this method to delete a message, including service messages, with the following limitations:- A message can only be deleted if it was sent less than 48 hours ago.- Service messages about a supergroup, channel, or forum topic creation can't be deleted.- A dice message in a private chat can only be deleted if it was sent more than 24 hours ago.- Bots can delete outgoing messages in private chats, groups, and supergroups.- Bots can delete incoming messages in private chats.- Bots granted can_post_messages permissions can delete outgoing messages in channels.- If the bot is an administrator of a group, it can delete any message there.- If the bot has can_delete_messages administrator right in a supergroup or a channel, it can delete any message there.- If the bot has can_manage_direct_messages administrator right in a channel, it can delete any message in the corresponding direct messages chat.Returns True on success.",
+      "description": "Use this method to delete a message, including service messages, with the following limitations:- A message can only be deleted if it was sent less than 48 hours ago.- Service messages about a supergroup, channel, or forum topic creation can't be deleted.- A dice message in a private chat can only be deleted if it was sent more than 24 hours ago.- Bots can delete outgoing messages in private chats, groups, and supergroups.- Bots can delete incoming messages in private chats.- Bots granted can_post_messages permissions can delete outgoing messages in channels.- If the bot is an administrator of a group, it can delete any message there.- If the bot has the can_delete_messages administrator right in a supergroup or a channel, it can delete any message there.- If the bot has the can_manage_direct_messages administrator right in a channel, it can delete any message in the corresponding direct messages chat.Returns True on success.",
       "post": {
         "requestBody": {
           "required": true,
@@ -40691,7 +40964,7 @@
       }
     },
     "/setPassportDataErrors": {
-      "description": "Informs a user that some of the Telegram Passport elements they provided contains errors. The user will not be able to re-submit their Passport to you until the errors are fixed (the contents of the field for which you returned the error must change). Returns True on success.\nUse this if the data submitted by the user doesn't satisfy the standards your service requires for any reason. For example, if a birthday date seems invalid, a submitted document is blurry, a scan shows evidence of tampering, etc. Supply some details in the error message to make sure the user knows how to correct the issues.",
+      "description": "Informs a user that some of the Telegram Passport elements they provided contain errors. The user will not be able to re-submit their Passport to you until the errors are fixed (the contents of the field for which you returned the error must change). Returns True on success.\nUse this if the data submitted by the user doesn't satisfy the standards your service requires for any reason. For example, if a birthday date seems invalid, a submitted document is blurry, a scan shows evidence of tampering, etc. Supply some details in the error message to make sure the user knows how to correct the issues.",
       "post": {
         "requestBody": {
           "required": true,
@@ -41011,7 +41284,7 @@
       }
     },
     "/setGameScore": {
-      "description": "Use this method to set the score of the specified user in a game message. On success, if the message is not an inline message, the Message is returned, otherwise True is returned. Returns an error, if the new score is not greater than the user's current score in the chat and force is False.",
+      "description": "Use this method to set the score of the specified user in a game message. On success, if the message is not an inline message, the Message is returned; otherwise, True is returned. Returns an error if the new score is not greater than the user's current score in the chat and force is False.",
       "post": {
         "requestBody": {
           "required": true,
