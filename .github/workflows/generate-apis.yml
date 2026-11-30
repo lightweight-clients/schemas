@@ -104,6 +104,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Set up PHP for Telegram generator
+        if: ${{ matrix.api_name == 'telegram-bot-api' }}
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+
       - name: Run the generator
         run: bash generators/${{ matrix.api_name }}.sh schemas/${{ matrix.api_name }}/
 
