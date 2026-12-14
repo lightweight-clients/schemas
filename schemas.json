@@ -18,10 +18,10 @@
     "updated_at": "2026-06-28T22:16:28Z"
   },
   "bitbucket-cloud-api": {
-    "schema_version": "2.0.0+20261110060110",
+    "schema_version": "2.0.0+20261214123407",
     "source_version": "2.0.0",
-    "source_hash": "35956399bf8d41d2acfd099b3d94ef1a08e0cfd6409a92077b94a1dacbc6abdc",
-    "updated_at": "2026-11-10T06:01:10Z"
+    "source_hash": "8b2bfc899d176465982de56496642a35a48e04cd695aa4b1183a14c3cc69b59f",
+    "updated_at": "2026-12-14T12:34:07Z"
   },
   "bitbucket-datacenter-api-9.4": {
     "schema_version": "9.4.0+20260906194000",
