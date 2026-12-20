@@ -42,11 +42,9 @@ jobs:
               jikan-api)
                 client_repo="jikan-api-lightweight-client"
                 ;;
-              bitbucket-cloud-api)
-                client_repo="bitbucket-cloud-api-lightweight-client"
-                ;;
-              bitbucket-datacenter-api-9.4)
-                client_repo="bitbucket-datacenter-api-lightweight-client"
+              bitbucket-cloud-api|bitbucket-datacenter-api-9.4)
+                # Frozen schemas remain available but do not trigger regeneration.
+                continue
                 ;;
               *)
                 echo "No client mapping for schema: $api_name" >&2
@@ -78,8 +76,6 @@ jobs:
             telegram-bot-api-lightweight-client
             shikimori-graphql-api-lightweight-client
             jikan-api-lightweight-client
-            bitbucket-cloud-api-lightweight-client
-            bitbucket-datacenter-api-lightweight-client
           permission-actions: write
 
       - name: Dispatch client regeneration

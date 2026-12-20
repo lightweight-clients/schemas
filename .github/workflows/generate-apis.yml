@@ -12,7 +12,7 @@ permissions:
   pull-requests: write
 
 env:
-  api_names: telegram-bot-api shikimori-graphql-api jikan-api bitbucket-cloud-api bitbucket-datacenter-api-9.4
+  api_names: telegram-bot-api shikimori-graphql-api jikan-api
 
 jobs:
   compare-versions:
